@@ -26,7 +26,7 @@ We maintain a strict separation between high-level overviews and granular engine
 
 ```bash
 # Clone the repository
-git clone https://github.com/xuoxod/genesis_tui.git
+git clone https://github.com/rmediatech/genesis_tui.git
 cd genesis_tui
 
 # Run the localized engine
