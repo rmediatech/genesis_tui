@@ -16,9 +16,24 @@ use std::io;
 use std::panic;
 
 fn main() -> io::Result<()> {
+    let timer = sovereign_telemetry::ExecutionTimer::start();
     // 1. Initialize the Universal Ghost Reporter
     let _telemetry_guard = genesis_tui::utils::telemetry::init_telemetry();
     tracing::info!("Initializing Genesis TUI Engine and Window Mode...");
+    if let Ok(sst) = sovereign_telemetry::TelemetryEngine::open("genesis_tui_telemetry.db", None, 256) {
+        let ev = sovereign_telemetry::TelemetryEvent::new(
+            "genesis_tui",
+            "tui.boot",
+            "local",
+            "genesis-tui",
+            "boot",
+            "genesis_tui boot",
+            sovereign_telemetry::Severity::Info,
+            sovereign_telemetry::RetentionTier::Ephemeral,
+        )
+        .with_timing(Some(0), timer.elapsed_nanos());
+        sst.record(ev);
+    }
 
     // Setup an emergency panic hook to tear down the raw terminal mode
     let original_hook = panic::take_hook();
